@@ -4,7 +4,7 @@ Let $m_1(\mathbb{R}^3)$ be the supremum of centered-cube upper densities of Lebe
 
 $$m_1(\mathbb{R}^3) \le \frac{93}{625} = 0.148800.$$
 
-The bound improves the published bound $0.1532996$ of DeCorte, de Oliveira Filho, and Vallentin (2022, Table 2) by $0.0044996$ and Sergi Galán's 2026 bound $0.15158538$ by $0.00278538$. It implies that the measurable fractional chromatic number of $\mathbb{R}^3$ is at least $625/93 > 6.72043$. The threshold $m_1(\mathbb{R}^3) < 1/7 \approx 0.142857$ (which would raise the measurable chromatic number lower bound from $7$ to $8$) and the question $\chi(\mathbb{R}^3) \ge 8$ remain open.
+The bound improves the published bound $0.1532996$ of DeCorte, de Oliveira Filho, and Vallentin (2022, Table 2) by $0.0044996$ and Sergi Galán's 2026 bound $0.15158538$ by $0.00278538$, while remaining above the tighter earlier bound $m_1(\mathbb{R}^3) \le 0.1484526$ reported by Carson Crocker (2026-11-02, [doi:10.5281/zenodo.23887544](https://doi.org/10.5281/zenodo.23887544), concept [doi:10.5281/zenodo.23633553](https://doi.org/10.5281/zenodo.23633553)). It implies that the measurable fractional chromatic number of $\mathbb{R}^3$ is at least $625/93 > 6.72043$. The threshold $m_1(\mathbb{R}^3) < 1/7 \approx 0.142857$ (which would raise the measurable chromatic number lower bound from $7$ to $8$) and the question $\chi(\mathbb{R}^3) \ge 8$ remain open.
 
 ## Verification scope and trust base
 
