@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this certificate or verification software, please cite it using the metadata below."
+title: "Upper Bound m_1(R^3) <= 93/625 = 0.148800 for Unit-Distance-Avoiding Sets in Three Dimensions"
+type: software
+authors:
+  - name: tomato414941
+repository-code: "https://github.com/tomato414941/three-d-unit-distance-density"
+license: MIT
+keywords:
+  - unit-distance-avoiding sets
+  - Hadwiger-Nelson problem
+  - measurable chromatic number
+  - linear programming bounds
+  - Boolean quadric polytope
+  - Fourier analysis
+  - interval arithmetic
+  - Arb
+  - discrete geometry

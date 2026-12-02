@@ -1,0 +1,39 @@
+name: Verify
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install pinned python-flint
+        run: |
+          set -euo pipefail
+          python3 -m pip install --upgrade pip
+          python3 -m pip install python-flint==0.9.0
+
+      - name: Verify committed certificate checksum
+        run: |
+          set -euo pipefail
+          sha256sum -c SHA256SUMS
+
+      - name: Certify m_1(R^3) <= 93/625 = 0.148800
+        run: |
+          set -euo pipefail
+          python3 -I verify.py certificate.json --bound 0.148800
+
+      - name: Run unit, independent enclosure, and tamper-resistance tests
+        run: |
+          set -euo pipefail
+          python3 -B -m unittest -v test_verify.py

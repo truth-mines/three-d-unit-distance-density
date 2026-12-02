@@ -1,0 +1,64 @@
+{
+  "title": "Upper Bound m_1(R^3) <= 93/625 = 0.148800 for Unit-Distance-Avoiding Sets in Three Dimensions (Rational Dual Certificate and Arb Verifier)",
+  "description": "Rational dual certificate and rigorous verification software proving m_1(R^3) <= 93/625 = 0.148800, where m_1(R^3) is the supremum of centered-cube upper densities of Lebesgue-measurable subsets of R^3 with no two points at Euclidean distance 1. This bound improves the published bound 0.1532996 of DeCorte, de Oliveira Filho, and Vallentin (Math. Program. 2022, Table 2) by 0.0044996 and Sergi Galán's 2026 bound 0.15158538 by 0.00278538, raising the measurable fractional chromatic number lower bound for R^3 to 625/93 > 6.72043. The threshold m_1(R^3) < 1/7 (which would raise the measurable chromatic number lower bound from 7 to 8) and the question chi(R^3) >= 8 remain open. Verification scope: this is a computer-verified exact rational and Arb midpoint-radius ball-arithmetic certificate proof using Python 3 and python-flint 0.9.0, NOT formalized in Lean or another proof assistant. The primary verifier (verify.py) checks all 11 Boolean quadric inequalities (2 with 3 active points, 2 with 4 active points in 6-point templates, and 7 with 5 active points) exhaustively over all zero-one occupancy patterns in exact rational arithmetic, combines equal squared radii in exact rational arithmetic into 89 positive radii, checks Phi(0) = 1000001399563/10^12 >= 1 and positive asymptote c_0 = 429164009/62500000000, certifies Phi(t) >= 0 on [0, 1024] across 5,570 intervals using Arb endpoint bounds and the uniform second-derivative bound |b Omega(rt)''| <= |b| r^2 / 3, and certifies the tail t >= 1024 via |Omega(rt)| <= 1/(rt). The test suite (test_verify.py) adds an independent direct Arb interval-ball enclosure cross-check over [0, 1024] without using the curvature bound, plus unit and tamper-resistance tests. Search and polishing scripts (search.py and polish.py) are included for reproduction.",
+  "upload_type": "software",
+  "license": "MIT",
+  "creators": [
+    {
+      "name": "tomato414941"
+    }
+  ],
+  "keywords": [
+    "unit-distance-avoiding sets",
+    "Hadwiger-Nelson problem",
+    "measurable chromatic number",
+    "linear programming bounds",
+    "Boolean quadric polytope",
+    "Fourier analysis",
+    "interval arithmetic",
+    "Arb",
+    "discrete geometry"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.4171/jems/236",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.48550/arXiv.0808.1822",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1007/s10107-020-01562-6",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.48550/arXiv.1804.09099",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1007/s10107-023-02012-9",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.48550/arXiv.2207.14179",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1109/TC.2017.2690633",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://github.com/decalion89/chromatic-number-of-the-plane/tree/cb660f322dce47a773f347d39818ffc46e6ca72c/data/forbidden_distances/m1r3",
+      "relation": "cites",
+      "scheme": "url"
+    }
+  ]
+}
