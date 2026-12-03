@@ -3,7 +3,9 @@ message: "If you use these certificates or verification software, please cite th
 title: "Upper Bound m_1(R^3) <= 14843/100000 = 0.148430 for Unit-Distance-Avoiding Sets in Three Dimensions"
 type: software
 authors:
-  - name: tomato414941
+  - family-names: Tanaka
+    given-names: Toru
+    orcid: "https://orcid.org/0009-0000-1892-9641"
 repository-code: "https://github.com/truth-mines/three-d-unit-distance-density"
 license:
   - MIT
