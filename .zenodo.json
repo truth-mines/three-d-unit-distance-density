@@ -1,8 +1,8 @@
 {
-  "title": "Upper Bound m_1(R^3) <= 93/625 = 0.148800 for Unit-Distance-Avoiding Sets in Three Dimensions (Rational Dual Certificate and Arb Verifier)",
-  "description": "Rational dual certificate and rigorous verification software proving m_1(R^3) <= 93/625 = 0.148800, where m_1(R^3) is the supremum of centered-cube upper densities of Lebesgue-measurable subsets of R^3 with no two points at Euclidean distance 1. This bound improves the published bound 0.1532996 of DeCorte, de Oliveira Filho, and Vallentin (Math. Program. 2022, Table 2) by 0.0044996 and Sergi Galán's 2026 bound 0.15158538 by 0.00278538, raising the measurable fractional chromatic number lower bound for R^3 to 625/93 > 6.72043. The threshold m_1(R^3) < 1/7 (which would raise the measurable chromatic number lower bound from 7 to 8) and the question chi(R^3) >= 8 remain open. Verification scope: this is a computer-verified exact rational and Arb midpoint-radius ball-arithmetic certificate proof using Python 3 and python-flint 0.9.0, NOT formalized in Lean or another proof assistant. The primary verifier (verify.py) checks all 11 Boolean quadric inequalities (2 with 3 active points, 2 with 4 active points in 6-point templates, and 7 with 5 active points) exhaustively over all zero-one occupancy patterns in exact rational arithmetic, combines equal squared radii in exact rational arithmetic into 89 positive radii, checks Phi(0) = 1000001399563/10^12 >= 1 and positive asymptote c_0 = 429164009/62500000000, certifies Phi(t) >= 0 on [0, 1024] across 5,570 intervals using Arb endpoint bounds and the uniform second-derivative bound |b Omega(rt)''| <= |b| r^2 / 3, and certifies the tail t >= 1024 via |Omega(rt)| <= 1/(rt). The test suite (test_verify.py) adds an independent direct Arb interval-ball enclosure cross-check over [0, 1024] without using the curvature bound, plus unit and tamper-resistance tests. Search and polishing scripts (search.py and polish.py) are included for reproduction.",
+  "title": "Upper Bound m_1(R^3) <= 14843/100000 = 0.148430 for Unit-Distance-Avoiding Sets in Three Dimensions (Rational Dual Certificates and Arb Verifier)",
+  "description": "Rational dual certificates and rigorous verification software proving m_1(R^3) <= 14843/100000 = 0.148430 (derivative-certificate.json) and preserving the earlier certificate m_1(R^3) <= 93/625 = 0.148800 (certificate.json), where m_1(R^3) is the supremum of centered-cube upper densities of Lebesgue-measurable subsets of R^3 with no two points at Euclidean distance 1. The primary bound 14843/100000 = 0.148430 combines Davies's radial derivative identity (arXiv:2610.12301, Theorem 8.1) with 112 Boolean quadric inequalities on three- and five-point rational configurations. It improves Carson Crocker's November 2, 2026 bound 74226299721/500000000000 = 0.148452599442 (doi:10.5281/zenodo.23887544, concept doi:10.5281/zenodo.23633553) by 11299721/500000000000 = 0.000022599442, King Tat Wong's November 5, 2026 bound 0.149564 (doi:10.5281/zenodo.23972923), Sergi Galán's 2026 bound 0.15158538, and the published bound 0.1532996 of DeCorte, de Oliveira Filho, and Vallentin (Math. Program. 2022, Table 2). It raises the measurable fractional chromatic number lower bound for R^3 to 100000/14843 > 6.73718. The threshold m_1(R^3) < 1/7 (which would raise the measurable chromatic number lower bound from 7 to 8) remains open. Verification scope: computer-verified exact rational and Arb midpoint-radius ball-arithmetic certificate proof using Python 3 and python-flint 0.9.0, not formalized in Lean or another proof assistant. For derivative-certificate.json, verify.py checks all 112 Boolean inequalities exhaustively in exact rational arithmetic, combines equal squared radii into 806 positive radii, checks H(0) = 312500238757/312500000000 >= 1 and positive tail margin z - |b| = 330448547/10^12, certifies H(t) >= 0 on [0, 32768] across 34,757 intervals with Arb endpoint bounds and global/decaying second-derivative margins, and certifies the tail t >= 32768 via |Omega(rt)| <= 1/(rt). The test suite (test_verify.py) independently cross-checks derivative-certificate.json with midpoint quadratic Taylor enclosures and certificate.json with direct Arb ball enclosures, alongside unit and tamper-resistance tests. Attribution and licensing: software (verify.py, test_verify.py, search.py, polish.py) and certificate.json are licensed under the MIT License; derivative-certificate.json uses and adapts point configurations from Carson Crocker's archive (doi:10.5281/zenodo.23887544) under CC BY 4.0 and is distributed under CC BY 4.0.",
   "upload_type": "software",
-  "license": "MIT",
+  "license": "CC-BY-4.0",
   "creators": [
     {
       "name": "tomato414941"
@@ -13,6 +13,7 @@
     "Hadwiger-Nelson problem",
     "measurable chromatic number",
     "linear programming bounds",
+    "radial derivative constraint",
     "Boolean quadric polytope",
     "Fourier analysis",
     "interval arithmetic",
@@ -20,6 +21,31 @@
     "discrete geometry"
   ],
   "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.23887544",
+      "relation": "isDerivedFrom",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.23887544",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.23633553",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.48550/arXiv.2610.12301",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.23972923",
+      "relation": "cites",
+      "scheme": "doi"
+    },
     {
       "identifier": "10.4171/jems/236",
       "relation": "cites",

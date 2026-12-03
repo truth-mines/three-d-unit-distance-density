@@ -1,4 +1,4 @@
-"""Check a rational sinc dual certificate using exact arithmetic and Arb."""
+"""Check a rational radial Fourier dual certificate using exact arithmetic and Arb."""
 
 import argparse
 from collections import defaultdict
@@ -74,6 +74,7 @@ def verify(certificate, bound):
     constant = Fraction(certificate["constant"])
     if not 0 < constant <= bound:
         raise ValueError("Dual objective exceeds the requested bound")
+    cosine_coefficient = Fraction(certificate.get("cosine", 0))
     coefficients = defaultdict(Fraction, {Fraction(0): constant,
                                          Fraction(1): Fraction(certificate["unit"])})
     for cut in certificate["cuts"]:
@@ -82,31 +83,40 @@ def verify(certificate, bound):
             raise ValueError("Negative cut multiplier")
         for distance, coefficient in verify_cut(cut):
             coefficients[distance] -= weight * coefficient
-    if sum(coefficients.values()) < 1:
+    at_zero = cosine_coefficient + sum(coefficients.values())
+    if at_zero < 1:
         raise ValueError("Spectral atom at zero is not majorized")
     asymptote = coefficients.pop(Fraction(0))
-    if asymptote <= 0:
-        raise ValueError("Certificate requires a positive limit at infinity")
+    tail_floor = asymptote - abs(cosine_coefficient)
+    if tail_floor <= 0:
+        raise ValueError("Constant term does not dominate the cosine at infinity")
+    offset, cosine, floor = map(cast, (asymptote, cosine_coefficient, tail_floor))
     terms = [(cast(distance).sqrt(), cast(coefficient)) for distance, coefficient in
              sorted(coefficients.items()) if coefficient]
 
     # The sinc integral gives a uniform bound on the second derivative.
-    curvature = cast(sum(abs(c) * r2 for r2, c in coefficients.items()) / 3)
+    cosine_curvature = abs(cosine)
+    curvature = cosine_curvature + cast(sum(abs(c) * r2 for r2, c in coefficients.items()) / 3)
     tail_mass = sum((abs(coefficient) / radius for radius, coefficient in terms), arb(0))
     tail_start = 1
-    while not cast(asymptote) * tail_start > tail_mass:
+    while not floor * tail_start > tail_mass:
         tail_start *= 2
+
+    # For t > 0, differentiating sin(rt)/(rt) gives a decaying curvature bound.
+    first = sum((abs(coefficient) * radius for radius, coefficient in terms), arb(0))
+    second = cast(2 * sum(abs(c) for c in coefficients.values()))
+    third = 2 * tail_mass
 
     @lru_cache(maxsize=32768)
     def value(t):
         if not t:
-            return cast(asymptote + sum(coefficients.values()))
+            return cast(at_zero)
         freq = cast(t)
-        return cast(asymptote) + sum(coefficient * (radius * freq).sinc()
+        return offset + cosine * freq.cos() + sum(coefficient * (radius * freq).sinc()
                                     for radius, coefficient in terms)
 
-    def verify_interval(lo, hi, depth):
-        margin = curvature * cast((hi - lo) ** 2 / 8)
+    def verify_interval(lo, hi, depth, cell_curvature):
+        margin = cell_curvature * cast((hi - lo) ** 2 / 8)
         left, right = value(lo), value(hi)
         if left > margin and right > margin:
             return 1
@@ -115,10 +125,17 @@ def verify(certificate, bound):
         if depth == 0:
             raise ValueError(f"Could not certify [{lo}, {hi}]")
         mid = (lo + hi) / 2
-        return verify_interval(lo, mid, depth - 1) + verify_interval(mid, hi, depth - 1)
+        return (verify_interval(lo, mid, depth - 1, cell_curvature)
+                + verify_interval(mid, hi, depth - 1, cell_curvature))
 
-    intervals = sum(verify_interval(Fraction(t), Fraction(t + 1), 20)
-                    for t in range(tail_start))
+    intervals = 0
+    for t in range(tail_start):
+        cell_curvature = curvature
+        if t:
+            decaying = cosine_curvature + (first + (second + third / t) / t) / t
+            if decaying < curvature:
+                cell_curvature = decaying
+        intervals += verify_interval(Fraction(t), Fraction(t + 1), 20, cell_curvature)
     print(f"Verified {len(certificate['cuts'])} cuts, {len(terms)} positive radii, "
           f"{intervals} intervals, and the tail from {tail_start}")
     print(f"m_1(R^3) <= {constant} <= {bound}")

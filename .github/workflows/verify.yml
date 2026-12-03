@@ -9,7 +9,7 @@ on:
 jobs:
   verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
 
@@ -23,12 +23,17 @@ jobs:
           python3 -m pip install --upgrade pip
           python3 -m pip install python-flint==0.9.0
 
-      - name: Verify committed certificate checksum
+      - name: Verify committed certificate checksums
         run: |
           set -euo pipefail
           sha256sum -c SHA256SUMS
 
-      - name: Certify m_1(R^3) <= 93/625 = 0.148800
+      - name: Certify m_1(R^3) <= 14843/100000 = 0.148430
+        run: |
+          set -euo pipefail
+          python3 -I verify.py derivative-certificate.json --bound 14843/100000
+
+      - name: Certify legacy m_1(R^3) <= 93/625 = 0.148800
         run: |
           set -euo pipefail
           python3 -I verify.py certificate.json --bound 0.148800
